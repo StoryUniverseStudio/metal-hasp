@@ -94,7 +94,7 @@ The scripts are in `source`. They reuse the node groups from [metal-hinge](https
 blender -b --factory-startup --python-exit-code 1 -P source/build.py
 ```
 
-Notes for AI agents are in [AGENTS.md](AGENTS.md).
+Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and needed repositories are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
 ## Textures
 
@@ -124,4 +124,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.0.1:** adds asset.json, which lists the version and what this needs
 - **1.0.0:** first version

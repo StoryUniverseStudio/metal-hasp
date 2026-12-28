@@ -1,0 +1,21 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.0.0/asset.schema.json",
+  "schema": 1,
+  "name": "metal-hasp",
+  "title": "Metal hasp",
+  "description": "One adjustable hinged hasp for Blender, for chests, boxes and doors.",
+  "version": "1.0.1",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/metal-hasp",
+  "blender": {
+    "tested": "5.3"
+  },
+  "dependencies": {
+    "build": {
+      "StoryUniverseStudio/metal-hinge": "1.0.2",
+      "StoryUniverseStudio/metal-bar": "1.0.1",
+      "StoryUniverseStudio/metal-fastener": "1.0.2"
+    }
+  }
+}
