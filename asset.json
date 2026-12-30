@@ -1,31 +1,233 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.3.0/asset.schema.json",
   "schema": 1,
   "name": "metal-hasp",
   "title": "Metal hasp",
   "description": "One adjustable hinged hasp for Blender, for chests, boxes and doors.",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/metal-hasp",
-  "tags": [
-    "chest",
-    "door",
-    "hardware",
-    "hasp",
-    "iron",
-    "lock",
-    "metalwork"
-  ],
+  "tags": ["chest", "door", "hardware", "hasp", "iron", "lock", "metalwork"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
-  },
+  "blender": {"tested": "5.3"},
   "dependencies": {
-    "build": {
-      "StoryUniverseStudio/metal-hinge": "1.0.2",
-      "StoryUniverseStudio/metal-bar": "1.0.1",
-      "StoryUniverseStudio/metal-fastener": "1.0.2"
-    }
+    "open": {"StoryUniverseStudio/metal-bar": "1.0.2", "StoryUniverseStudio/metal-fastener": "1.0.3", "StoryUniverseStudio/metal-hinge": "1.1.0"},
+    "build": {"StoryUniverseStudio/metal-bar": "1.0.2", "StoryUniverseStudio/metal-fastener": "1.0.3", "StoryUniverseStudio/metal-hinge": "1.1.0"}
+  },
+  "interface": {
+    "offers": [
+      {
+        "name": "Metal hasp",
+        "kind": "node_group",
+        "file": "Metal hasp.blend",
+        "settings": [
+          {
+            "name": "Open",
+            "type": "number",
+            "unit": "rad",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 4.45059,
+            "description": "0 is closed. Lift it to swing the loop out of the lock"
+          },
+          {
+            "name": "Corner",
+            "type": "number",
+            "unit": "rad",
+            "default": 1.5708,
+            "min": 1.5708,
+            "max": 3.14159,
+            "description": "90 folds over an edge, like a chest lid. 180 lies flat, like a door"
+          },
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.033, "min": 0.006, "max": 0.4},
+          {"name": "Thickness", "type": "number", "unit": "m", "default": 0.003, "min": 0.0008, "max": 0.03},
+          {"name": "Edge radius", "type": "number", "unit": "m", "default": 0.0006, "min": 0.0001, "max": 0.01},
+          {
+            "name": "Knuckles",
+            "type": "integer",
+            "default": 3,
+            "min": 2,
+            "max": 25,
+            "description": "How many interlocking loops the pin passes through"
+          },
+          {
+            "name": "Fixed length",
+            "type": "number",
+            "unit": "m",
+            "default": 0.13,
+            "min": 0.02,
+            "max": 5.0,
+            "description": "From the middle of the pin to the end"
+          },
+          {"name": "Fixed end", "type": "choice", "default": "Leaf", "choices": ["Square", "Rounded", "Pointed", "Leaf", "Oval", "Shield"]},
+          {"name": "Holes", "type": "integer", "default": 3, "min": 0, "max": 100, "description": "Along the fixed leaf"},
+          {
+            "name": "Tip length",
+            "type": "number",
+            "unit": "m",
+            "default": 0.03,
+            "min": 0.005,
+            "max": 0.5,
+            "description": "For pointed and leaf ends"
+          },
+          {"name": "Hole size", "type": "number", "unit": "m", "default": 0.005, "min": 0.001, "max": 0.05, "description": "Diameter"},
+          {
+            "name": "Hole margin",
+            "type": "number",
+            "unit": "m",
+            "default": 0.035,
+            "min": 0.002,
+            "max": 0.5,
+            "description": "From the end to the last hole"
+          },
+          {
+            "name": "Swinging length",
+            "type": "number",
+            "unit": "m",
+            "default": 0.077,
+            "min": 0.02,
+            "max": 5.0,
+            "description": "From the middle of the pin to the end"
+          },
+          {
+            "name": "Swinging end",
+            "type": "choice",
+            "default": "Rounded",
+            "choices": ["Square", "Rounded", "Pointed", "Leaf", "Oval", "Shield"]
+          },
+          {
+            "name": "Taper",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.15,
+            "min": 0.0,
+            "max": 0.9,
+            "description": "How much narrower it gets towards the end"
+          },
+          {"name": "Loop", "type": "boolean", "default": true, "description": "On the back, for a bolt to pass through"},
+          {
+            "name": "Loop position",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0592,
+            "min": 0.01,
+            "max": 5.0,
+            "description": "From the middle of the pin to the middle of the loop"
+          },
+          {
+            "name": "Loop length",
+            "type": "number",
+            "unit": "m",
+            "default": 0.014,
+            "min": 0.004,
+            "max": 0.5,
+            "description": "Between the middles of its two legs"
+          },
+          {
+            "name": "Loop depth",
+            "type": "number",
+            "unit": "m",
+            "default": 0.018,
+            "min": 0.004,
+            "max": 0.5,
+            "description": "From the back of the leaf to the far side of the loop"
+          },
+          {
+            "name": "Loop width",
+            "type": "number",
+            "unit": "m",
+            "default": 0.004,
+            "min": 0.001,
+            "max": 0.05,
+            "description": "Thickness of the bar it is made from"
+          },
+          {
+            "name": "Rivet",
+            "type": "boolean",
+            "default": true,
+            "description": "On the front, over the loop. It is also what you lift the hasp by"
+          },
+          {"name": "Rivet size", "type": "number", "unit": "m", "default": 0.018, "min": 0.003, "max": 0.2, "description": "Diameter"},
+          {"name": "Pin width", "type": "number", "unit": "m", "default": 0.005, "min": 0.001, "max": 0.05},
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000, "description": "A different hasp for each number"},
+          {
+            "name": "Unevenness",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Slightly wavy, from being forged by hand"
+          },
+          {
+            "name": "Hammer marks",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Shallow, overlapping dents"
+          },
+          {
+            "name": "Edge wear",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.4,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Rubbed, softened edges"
+          },
+          {
+            "name": "Pitting",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.3,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Small rust pits. Hero only"
+          }
+        ],
+        "slots": ["Metal"],
+        "attributes": ["UVMap", "cavity", "wear"]
+      },
+      {"name": "Metal hasp", "kind": "object", "file": "Metal hasp.blend"}
+    ],
+    "ready_made": [
+      {
+        "file": "Metal hasp - Hero.blend",
+        "level": "Hero",
+        "items": [
+          {"name": "Box hasp 90", "size": [0.0533, 0.0228, 0.0435]},
+          {"name": "Chest hasp 200", "size": [0.1358, 0.0408, 0.0827]},
+          {"name": "Door hasp 220", "size": [0.22, 0.0406, 0.0315]}
+        ]
+      },
+      {
+        "file": "Metal hasp - Standard.blend",
+        "level": "Standard",
+        "items": [
+          {"name": "Box hasp 90", "size": [0.0532, 0.0228, 0.0434]},
+          {"name": "Chest hasp 200", "size": [0.1357, 0.0408, 0.0826]},
+          {"name": "Door hasp 220", "size": [0.22, 0.0406, 0.0313]}
+        ]
+      },
+      {
+        "file": "Metal hasp - Background.blend",
+        "level": "Background",
+        "items": [
+          {"name": "Box hasp 90", "size": [0.0534, 0.0228, 0.0434]},
+          {"name": "Chest hasp 200", "size": [0.1356, 0.0406, 0.0826]},
+          {"name": "Door hasp 220", "size": [0.22, 0.0406, 0.0312]}
+        ]
+      }
+    ]
   }
 }

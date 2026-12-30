@@ -5,12 +5,20 @@ One adjustable hinged hasp for Blender, for chests, boxes and doors. The loop on
 ![A hasp lifted off its lock, showing the slot its loop drops into](images/preview.jpg)
 
 - **It really works:** one setting lifts it, and the loop swings clear of a matching [Metal lock](https://github.com/StoryUniverseStudio/metal-lock)
-- **Built from other parts:** a [Metal hinge](https://github.com/StoryUniverseStudio/metal-hinge), a [Metal bar](https://github.com/StoryUniverseStudio/metal-bar) for the loop and a [Metal fastener](https://github.com/StoryUniverseStudio/metal-fastener) for the rivet. All are included in the files, so there's nothing else to download
+- **Built from other parts:** a [Metal hinge](https://github.com/StoryUniverseStudio/metal-hinge), a [Metal bar](https://github.com/StoryUniverseStudio/metal-bar) for the loop and a [Metal fastener](https://github.com/StoryUniverseStudio/metal-fastener) for the rivet. The adjustable file links to them, so it needs their folders beside this one. The ready-made files work on their own
 - **Real geometry:** hammer marks, worn edges and rust pits are modelled, not painted on
 - **Three detail levels:** for 4K close-ups, normal shots and backgrounds
 - **CC0:** free for anything, with no credit needed
 
 ## Quick start
+
+The adjustable file links to [Metal hinge](https://github.com/StoryUniverseStudio/metal-hinge), [Metal bar](https://github.com/StoryUniverseStudio/metal-bar) and [Metal fastener](https://github.com/StoryUniverseStudio/metal-fastener). This gets everything, at the right versions:
+
+```
+git clone https://github.com/StoryUniverseStudio/asset-format
+git clone https://github.com/StoryUniverseStudio/metal-hasp
+python3 asset-format/asset_tool.py fetch metal-hasp
+```
 
 1. **For an adjustable one,** open `Metal hasp.blend`, or append the **Metal hasp** object to your scene. Select it and change the settings in its Geometry Nodes modifier.
 2. **For a ready-made one,** append it from the Hero, Standard or Background file.
@@ -88,7 +96,7 @@ Names, sizes and origins match in every file, so you can swap one level for anot
 
 ## Rebuilding it
 
-The scripts are in `source`. They reuse the node groups from [metal-hinge](https://github.com/StoryUniverseStudio/metal-hinge), [metal-bar](https://github.com/StoryUniverseStudio/metal-bar) and [metal-fastener](https://github.com/StoryUniverseStudio/metal-fastener), so clone those into folders beside this one first. Then, from this folder, run:
+The scripts are in `source`. They link to the node groups from [metal-hinge](https://github.com/StoryUniverseStudio/metal-hinge), [metal-bar](https://github.com/StoryUniverseStudio/metal-bar) and [metal-fastener](https://github.com/StoryUniverseStudio/metal-fastener), so clone those into folders beside this one first. Then, from this folder, run:
 
 ```
 blender -b --factory-startup --python-exit-code 1 -P source/build.py
@@ -124,6 +132,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** the adjustable file links to its parts instead of holding copies, so it needs their folders beside it. The shapes and settings are the same
 - **1.0.2:** adds tags and a thumbnail to asset.json. The Blender files are the same
 - **1.0.1:** adds asset.json, which lists the version and what this needs
 - **1.0.0:** first version
