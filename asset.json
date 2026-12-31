@@ -1,10 +1,10 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.3.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "metal-hasp",
   "title": "Metal hasp",
   "description": "One adjustable hinged hasp for Blender, for chests, boxes and doors.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/metal-hasp",
@@ -12,9 +12,39 @@
   "thumbnail": "images/thumbnail.jpg",
   "blender": {"tested": "5.3"},
   "dependencies": {
-    "open": {"StoryUniverseStudio/metal-bar": "1.0.2", "StoryUniverseStudio/metal-fastener": "1.0.3", "StoryUniverseStudio/metal-hinge": "1.1.0"},
-    "build": {"StoryUniverseStudio/metal-bar": "1.0.2", "StoryUniverseStudio/metal-fastener": "1.0.3", "StoryUniverseStudio/metal-hinge": "1.1.0"}
+    "open": {"StoryUniverseStudio/metal-bar": "1.1.0", "StoryUniverseStudio/metal-fastener": "1.1.0", "StoryUniverseStudio/metal-hinge": "1.2.0"}
   },
+  "presets": [
+    {"id": "chest-hasp-200", "name": "Chest hasp 200", "offer": {"kind": "node_group", "name": "Metal hasp"}, "settings": {"Seed": 1}},
+    {
+      "id": "door-hasp-220",
+      "name": "Door hasp 220",
+      "offer": {"kind": "node_group", "name": "Metal hasp"},
+      "settings": {"Seed": 2, "Corner": 3.14159265, "Fixed length": 0.14, "Swinging length": 0.08}
+    },
+    {
+      "id": "box-hasp-90",
+      "name": "Box hasp 90",
+      "offer": {"kind": "node_group", "name": "Metal hasp"},
+      "settings": {
+        "Seed": 3,
+        "Width": 0.018,
+        "Thickness": 0.0018,
+        "Pin width": 0.003,
+        "Fixed length": 0.05,
+        "Swinging length": 0.04,
+        "Tip length": 0.014,
+        "Holes": 2,
+        "Hole size": 0.003,
+        "Hole margin": 0.018,
+        "Loop position": 0.03,
+        "Loop length": 0.009,
+        "Loop depth": 0.011,
+        "Loop width": 0.0025,
+        "Rivet size": 0.01
+      }
+    }
+  ],
   "interface": {
     "offers": [
       {
@@ -199,35 +229,7 @@
         "attributes": ["UVMap", "cavity", "wear"]
       },
       {"name": "Metal hasp", "kind": "object", "file": "Metal hasp.blend"}
-    ],
-    "ready_made": [
-      {
-        "file": "Metal hasp - Hero.blend",
-        "level": "Hero",
-        "items": [
-          {"name": "Box hasp 90", "size": [0.0533, 0.0228, 0.0435]},
-          {"name": "Chest hasp 200", "size": [0.1358, 0.0408, 0.0827]},
-          {"name": "Door hasp 220", "size": [0.22, 0.0406, 0.0315]}
-        ]
-      },
-      {
-        "file": "Metal hasp - Standard.blend",
-        "level": "Standard",
-        "items": [
-          {"name": "Box hasp 90", "size": [0.0532, 0.0228, 0.0434]},
-          {"name": "Chest hasp 200", "size": [0.1357, 0.0408, 0.0826]},
-          {"name": "Door hasp 220", "size": [0.22, 0.0406, 0.0313]}
-        ]
-      },
-      {
-        "file": "Metal hasp - Background.blend",
-        "level": "Background",
-        "items": [
-          {"name": "Box hasp 90", "size": [0.0534, 0.0228, 0.0434]},
-          {"name": "Chest hasp 200", "size": [0.1356, 0.0406, 0.0826]},
-          {"name": "Door hasp 220", "size": [0.22, 0.0406, 0.0312]}
-        ]
-      }
     ]
-  }
+  },
+  "movement": [{"offer": {"kind": "node_group", "name": "Metal hasp"}, "setting": "Open", "kind": "turn"}]
 }

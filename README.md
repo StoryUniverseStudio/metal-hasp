@@ -5,7 +5,7 @@ One adjustable hinged hasp for Blender, for chests, boxes and doors. The loop on
 ![A hasp lifted off its lock, showing the slot its loop drops into](images/preview.jpg)
 
 - **It really works:** one setting lifts it, and the loop swings clear of a matching [Metal lock](https://github.com/StoryUniverseStudio/metal-lock)
-- **Built from other parts:** a [Metal hinge](https://github.com/StoryUniverseStudio/metal-hinge), a [Metal bar](https://github.com/StoryUniverseStudio/metal-bar) for the loop and a [Metal fastener](https://github.com/StoryUniverseStudio/metal-fastener) for the rivet. The adjustable file links to them, so it needs their folders beside this one. The ready-made files work on their own
+- **Built from other parts:** a [Metal hinge](https://github.com/StoryUniverseStudio/metal-hinge), a [Metal bar](https://github.com/StoryUniverseStudio/metal-bar) for the loop and a [Metal fastener](https://github.com/StoryUniverseStudio/metal-fastener) for the rivet. The adjustable file links to them, so it needs their folders beside this one. The finished shapes work on their own
 - **Real geometry:** hammer marks, worn edges and rust pits are modelled, not painted on
 - **Three detail levels:** for 4K close-ups, normal shots and backgrounds
 - **CC0:** free for anything, with no credit needed
@@ -21,7 +21,7 @@ python3 asset-format/asset_tool.py fetch metal-hasp
 ```
 
 1. **For an adjustable one,** open `Metal hasp.blend`, or append the **Metal hasp** object to your scene. Select it and change the settings in its Geometry Nodes modifier.
-2. **For a ready-made one,** append it from the Hero, Standard or Background file.
+2. **For a common size,** use the settings under [Common sizes](#common-sizes).
 3. Replace the placeholder **Metal** material with [Forged iron](https://github.com/StoryUniverseStudio/forged-iron), which is what the pictures here show, or with your own.
 
 The origin is the middle of the pin, which runs along Y. The fixed leaf lies along -X. The surface it is fixed to is at Z = -(Pin width x 0.535 + Thickness), which is -5.7 mm at the default size. Made and tested in Blender 5.3. Older versions haven't been tested.
@@ -65,7 +65,13 @@ The default sizes fit each other. For other sizes, the slot should be about 6.5 
 
 This is the kind that drops into a lock. It has no slot for a padlock.
 
-## Ready-made pieces
+## Common sizes
+
+These are settings, not finished files. Each one is under `presets` in [asset.json](asset.json), so you can set the same numbers yourself, or have a finished shape made. For that you need [Asset format](https://github.com/StoryUniverseStudio/asset-format) in a folder beside this one:
+
+```
+blender -b --factory-startup --python-exit-code 1 -P ../asset-format/compile.py -- asset.json --library .. --make "chest-hasp-200:Hero"
+```
 
 | Hasp | Fits | Width |
 |---|---|---|
@@ -75,17 +81,17 @@ This is the kind that drops into a lock. It has no slot for a padlock.
 
 These are fixed closed, so use the adjustable hasp for anything that moves. Nails aren't included, but [Metal fastener](https://github.com/StoryUniverseStudio/metal-fastener) has some that fit.
 
-Names, sizes and origins match in every file, so you can swap one level for another.
+Names, sizes and origins match at every level, so you can swap one level for another.
 
 ## Detail levels
 
 ![Hero on the left, Standard in the middle, Background on the right, with no holes](images/detail-levels.jpg)
 
-| Level | File | Faces on Chest hasp 200 |
-|---|---|---|
-| Hero | `Metal hasp - Hero.blend` | About 49,000 |
-| Standard | `Metal hasp - Standard.blend` | About 3,400 |
-| Background | `Metal hasp - Background.blend` | 334 |
+| Level | Faces on Chest hasp 200 |
+||---|---|
+| Hero | About 49,000 |
+| Standard | About 3,400 |
+| Background | 334 |
 
 ![Close-up at Hero detail](images/close-up.jpg)
 
@@ -94,15 +100,11 @@ Names, sizes and origins match in every file, so you can swap one level for anot
 - The UV map is called `UVMap`. One UV unit is 1 metre.
 - Two point attributes, from 0 to 1, are there for your material to use: `wear` for rubbed edges and `cavity` for rust pits.
 
-## Rebuilding it
+## Changing the design
 
-The scripts are in `source`. They link to the node groups from [metal-hinge](https://github.com/StoryUniverseStudio/metal-hinge), [metal-bar](https://github.com/StoryUniverseStudio/metal-bar) and [metal-fastener](https://github.com/StoryUniverseStudio/metal-fastener), so clone those into folders beside this one first. Then, from this folder, run:
+You don't need any scripts to use this. The one that makes the Blender file is in [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring), with those for our other assets.
 
-```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
-```
-
-Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and needed repositories are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
+Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
 ## Textures
 
@@ -132,6 +134,7 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.2.0:** finished files are no longer stored here. Their settings are under `presets` in `asset.json`, and [Asset format](https://github.com/StoryUniverseStudio/asset-format) makes them. The script has moved to [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring). The adjustable file is the same
 - **1.1.0:** the adjustable file links to its parts instead of holding copies, so it needs their folders beside it. The shapes and settings are the same
 - **1.0.2:** adds tags and a thumbnail to asset.json. The Blender files are the same
 - **1.0.1:** adds asset.json, which lists the version and what this needs
